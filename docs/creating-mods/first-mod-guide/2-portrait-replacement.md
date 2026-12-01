@@ -12,14 +12,7 @@ In this guide, we'll take the basic [mod template](https://github.com/SGG-Moddin
 
 ## Understanding deppth2
 
-To build a portrait replacement mod, you'll need to understand [deppth2](https://github.com/SGG-Modding/deppth), which you can install using the following command:
-
-```bash
-pip install deppth2
-```
-
-`deppth2` is a tool build by the Hades modding community that allows you to unpack `.pkg` files shipped with Hades, Hades II and other games by Supergiant Games.
-It can also pack `.png` files back into `.pkg` files, which can then be loaded in the game through mods, which is what we will be doing in this guide.
+We'll use deppth2 to extract Skelly's portrait and package it for our mod. Follow the [deppth2 installation steps](../texture-packages/installing-deppth2.md) before continuing.
 
 Before we take a look at any of the code for our mod, let's start with creating the `.pkg` file that we want to load through our mod.
 Since we want to use Skelly's portrait from Hades, we will first need to find and unpack the relevant `.pkg` file from Hades.
@@ -85,52 +78,19 @@ These will almost always contain their portraits as well, making it a lot easier
 
 ## Unpacking packages
 
-Let's unpack the `GUI.pkg` package using `deppth2`.
-Open a terminal in the folder containing the packages, and run the following command:
-
-```bash
-deppth2 ex -s GUI.pkg
-```
-
-- `deppth2` will run the tool.
-- `ex` is the command to extract a package.
-- `-s` tells the tool to also extract the individual source files from the "atlas" files making up the package. Without this flag, you would get larger image files containing multiple textures, which is not what we want.
-- `GUI.pkg` is the name of the package we want to extract.
-
+Follow the [Extracting textures](../texture-packages/custom-pkg-packages.md#extracting-textures) section in the deppth2 guide to learn how to extract the subtextures from the Hades `GUI.pkg`.
 Within the created directory, you will find a `texture/Portraits` folder - and this folder contains the `Portraits_Skelly_01.png` file we are looking for, just as the `FilePath` field in the portrait definition told us.
 Copy this file.
 
 :::note[Extracting mips]
-Deppth2 will skip extracting lower mip level textures by default as these are not relevant for most use cases. If you want them to be extracted as well, you can use the `--include-mip` flag. Note that not every texture will have a lower mip level.
+deppth2 will skip extracting lower mip level textures by default as these are not relevant for most use cases. If you want them to be extracted as well, you can use the `--include-mip` flag. Note that not every texture will have a lower mip level.
 :::
 
 ## Creating new packages
 
-Within your mod project folder, create a new `packages` folder at the same level as the `src` folder.
-To not include it in your git repo, you may want to add this folder to your `.gitignore` file.
-
-Within the `packages` folder, we will create a `SGG_Modding-ModdingTemplatePortraits_source` folder to contain our new portrait, and place the copied `Portraits_Skelly_01.png` file within it.
-You can create additional folders within the package as you want, but don't nest them too deeply, as this may cause issues with file paths being too long in some cases.
-
-Now, open a command line in the `packages` folder, and run the following command:
-
-```bash
-deppth2 hpk -c BC7 -s SGG_Modding-ModdingTemplatePortraits_source -t SGG_Modding-ModdingTemplatePortraits
-```
-
-- `deppth2` will run the tool
-- `hpk` is the command to create a new package using the included packing utility for Hades II. The `pk` command also works, but requires you to manually create the manifest and atlas files required beforehand, so `hpk` is recommended for most use cases.
-- `-c BC7` tells the tool to use BC7 compression for the textures in the package. This will decrease the file size of your package, so is recommended in most cases, and required for large packages. For smaller packages, you may omit the `-c` flag.
-- `-s SGG_Modding-ModdingTemplatePortraits_source` tells the tool the path to the folder that should be packed into the new package.
-- `-t SGG_Modding-ModdingTemplatePortraits` tells the tool the target name of the package to create, without the `.pkg` extension.
-
-To ensure that your mod's packages don't clash with any other mods, all of your packages must adhere to the `AuthorName-ModName<PackageName>.pkg` naming scheme, which is enforced by the `-t` flag when using `deppth2 hpk`.
-
-After running the command, you should have a new folder called `SGG_Modding-ModdingTemplatePortraits`, as well as a `SGG_Modding-ModdingTemplatePortraits.pkg` and a `SGG_Modding-ModdingTemplatePortraits.pkg_manifest` file within the `packages` folder.
-The `.pkg` and `.pkg_manifest` files are what we need, but you may also want to take a look at the created folder if you are interested - this contains the manifest and atlas files created by `deppth2 hpk`, which you would have to create manually if using `deppth2 pk`.
-
-Now, create a new `data` folder at the same level as the `src` and `packages` folders, and copy both the `.pkg` and `.pkg_manifest` files into it.
-The `data` folder will contain any non-code files that you want to distribute with your mod.
+Create a `packages` directory next to `src`, then put `Portraits_Skelly_01.png` at the root of `packages\SGG_Modding-ModdingTemplate_Portraits_source`.
+Follow [Building sprite atlases](../texture-packages/custom-pkg-packages.md#building-sprite-atlases) to create `SGG_Modding-ModdingTemplate_Portraits.pkg` and `SGG_Modding-ModdingTemplate_Portraits.pkg_manifest`.
+Then, follow [Shipping and loading packages](../texture-packages/custom-pkg-packages.md#shipping-and-loading-packages) for how to add these files to your mod so they can be loaded in the game.
 
 ## Loading a custom package in Hades II through code
 
@@ -153,35 +113,11 @@ end
 Using `function mod.LoadSkellyPackage()` will define the function in your mod's namespace, which is a good practice for cleaner code.
 
 `_PLUGIN.guid` will always resolve to `AuthorName-ModName`, and since our packages are named using this scheme, we can use this to build the package name.
-`..` is the Lua string concatenation operator, so this will set `packageName = "SGG_Modding-ModdingTemplatePortraits"`.
+`..` is the Lua string concatenation operator, so this will set `packageName = "SGG_Modding-ModdingTemplate_Portraits"`.
 
 The `print()` statement is just for debugging our mod - when releasing your mods, you should remove all print statements, as they will spam the log file otherwise.
 
-`LoadPackages()` is a function provided by the game engine to load a package by name.
-Usually, packages are located in the `Content/Packages` folder in Hades II, but [Hell2Modding](https://github.com/SGG-Modding/Hell2Modding), our mod loader for Hades II, automatically registers all packages contained in the `plugins_data` folder to the game as well.
-
-:::warning[plugins_data]
-All `.pkg` files located in any subdirectory of the `plugins_data` folder will be automatically picked up by Hell2Modding.
-You should never place any package files directly in the game's package directory in your mods!
-:::
-
-:::info[Supplying a separate 720p package]
-The game ships every package twice, under `Content/Packages/1080p` and `Content/Packages/720p`, and loads one or the other depending on the resolution the player is running at.
-A package in your `plugins_data` folder is used for both, so a single copy keeps working at any resolution and you only need to read on if you want to ship a smaller version for lower resolutions.
-To supply one, place it in a folder named `720p`, spelled exactly as the game spells it, and give it the same filename as your default copy.
-Your default copy can live anywhere, but putting it in a `1080p` folder next to the `720p` one is recommended.
-Remember that a package is two files (the package and its manifest), so supplying both resolutions means four files in total.
-
-```
-data/
-  1080p/
-    AuthorName-ModNamePortraits.pkg
-    AuthorName-ModNamePortraits.pkg_manifest
-  720p/
-    AuthorName-ModNamePortraits.pkg
-    AuthorName-ModNamePortraits.pkg_manifest
-```
-:::
+See [Shipping and loading packages](../texture-packages/custom-pkg-packages.md#shipping-and-loading-packages) for where to put your package files before choosing a loading method.
 
 If you have set up your intellisense for VS Code up correctly, you will now also see that `mod` is marked as an undefined global - let's fix that.
 
@@ -360,7 +296,7 @@ Now that we have created the package, written the code to load it and changed th
 You must *always* test your mods locally before publishing them!
 :::
 
-Since we added something to the `data` folder, we need to ensure it is included in our mod correctly - open the `thunderstore.toml` file and uncomment the `[[build.copy]]` command that copies the `data` folder to the `plugins_data` folder, by removing the `#` at the start of the relevant lines.
+Before testing locally, check your `data` layout and the `build.copy` entry in `thunderstore.toml` against [Shipping and loading packages](../texture-packages/custom-pkg-packages.md#shipping-and-loading-packages).
 
 Then, follow the [Local Testing](../development-environment.md#local-testing) section of the development environment guide to locally build your package and import it to r2modman as a local mod.
 
