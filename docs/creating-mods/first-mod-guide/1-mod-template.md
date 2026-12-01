@@ -175,7 +175,9 @@ To release a new package version, follow these steps, first follow the [Creating
 
 This folder is not included in the template by default, as it doesn't have any files that would go in here.
 If your mod distributes any binary files, such as `.pkg` asset packages or `.bank` sound files, they should be placed in this folder.
-When building your mod package, this folder will be copied to `plugins_data`, which is where the mod loader looks for these files (remember to uncomment the relevant section in the [`thunderstore.toml`](#thunderstoretoml) file). 
+When building your mod package, this folder will be copied to `plugins_data`, which is where the mod loader looks for these files (remember to uncomment the relevant section in the [`thunderstore.toml`](#thunderstoretoml) file).
+
+For texture packages in your mod's `data` folder, see [Custom .pkg Packages](../texture-packages/custom-pkg-packages.md) for sprite atlases or [3D Model Textures](../texture-packages/3d-model-textures.md) for model textures.
 
 Hell2Modding can also load entirely new `.sjson` files from a `Hell2Modding-SJSON` folder inside `plugins_data`.
 Its structure must mirror the directory structure below `Content/Game`, for example, `plugins_data/Hell2Modding-SJSON/Animations/MyAnimations.sjson` is loaded as `Content/Game/Animations/MyAnimations.sjson`.

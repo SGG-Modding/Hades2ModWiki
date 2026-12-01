@@ -28,11 +28,7 @@ More niche and up-to-date tools may have be shared on the [Hades II Modding Disc
 
 If you think a tool is missing from this list, please open a PR on the wiki's [GitHub repository](https://github.com/sgg-modding/hades2modwiki) to add it.
 
-- [deppth2](https://github.com/SGG-Modding/deppth) - Allows unpacking and repacking of `.pkg` files, which contain all the game's textures.
-	- You need this tool if you want to extract or add any kind of texture to the game, such as custom character portraits, objects, or any UI elements.
-	- deppth2 supports packing custom assets into new `.pkg` files that can be distributed with your mod. Refer to [this section in the README](https://github.com/SGG-Modding/deppth#hades-2-packing-cli-quick-start).
-	- Character models are *not* stored in `.pkg` files, but their textures are.
-	- Please note that for Hades II, all mods should create and load their own custom `.pkg` files, and *not* replace any of the game's original `.pkg` files. Custom package discovery is supported through Hell2Modding.
+- If you're packaging textures for your mod, read the guide in how to [install `deppth2`](./texture-packages/installing-deppth2.md) and the related guides on using it.
 
 - [Fmod Bank Tools (direct download hosted on this wiki)](<./audio/files/Fmod Bank Tools.zip>) - A utility that allows the extraction and repacking of FMOD `.bank` and `.fsb` soundbank files.
 	- `.bank` files are used for any music, ambient sounds and sound effects in the game. If you want to reference, replace or add onto these sounds, you will need this tool.
