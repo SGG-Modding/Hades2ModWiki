@@ -5,14 +5,14 @@ sidebar_position: 2
 # Native Mac Modding
 
 :::info[Steam Only]
-You must have the Steam version of Hades II installed. If you plan on installing Zagreus Journey, you must also have the Steam version of Hades installed.
+Epic Store support is not yet implemented. You must have the Steam version of Hades II installed. If you plan on installing Zagreus Journey, you must also have the Steam version of Hades installed.
 
-Additionally, ensure your installation is unmodded (verify integrity in Steam).
+Additionally, ensure your installation is unmodified (verify integrity in Steam).
 :::
 
 There are two separate parts for Mac modding: 
 - [Hell2Pomegranate](https://github.com/The-Black-Lodge/Hell2Pomegranate), which is the mod loader. This is the Mac analogue to Hell2Modding.
-- [H2MacMods](https://github.com/The-Black-Lodge/h2macmods), which is the mod manager. This is the Mac analogue to r2modman.
+- [H2MacMods](https://github.com/The-Black-Lodge/h2macmods), which is the mod manager. This is the Mac analogue to r2modman, but only supports Hades II.
 
 ## Installing H2MacMods
 :::info
@@ -23,6 +23,8 @@ Open Terminal, and run this command:
 ```sh
 curl -fsSL https://github.com/The-Black-Lodge/h2macmods/releases/latest/download/install-h2macmods | /usr/bin/perl
 ```
+
+Explanation: The `curl` command downloads the `install-h2macmods` script, and executes it with your Mac's native Perl installation. If you want to read the code before executing it, you can [check the installation script](https://github.com/The-Black-Lodge/h2macmods/blob/main/install-h2macmods).
 
 H2MacMods will be installed in `~/.local/bin/h2macmods`. 
 
@@ -58,9 +60,7 @@ Both values are formatted as such: \
 #### How Include/Exclude works
 If you have a mod in `IncludePaths`, but also installed the normal way, your `IncludePaths` version will supercede the installed one. 
 
-In that case, toggling Developer mode off allows you to switch back to a released version without moving any files around.
-
-TIP: Don't set both to the same value. The universe might blink out of existence. Or it'll crash.
+In that case, toggling Developer mode off allows you to switch back to a released version without moving any files around.:::
 
 ### H2MacMods
 - Enables Developer options, where you can manage your `IncludePaths` and `ExcludePaths`.
