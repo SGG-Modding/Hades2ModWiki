@@ -14,6 +14,8 @@ There are two separate parts for Mac modding:
 - [Hell2Pomegranate](https://github.com/The-Black-Lodge/Hell2Pomegranate), which is the mod loader. This is the Mac analogue to Hell2Modding.
 - [H2MacMods](https://github.com/The-Black-Lodge/h2macmods), which is the mod manager. This is the Mac analogue to r2modman, but only supports Hades II.
 
+Both of these projects were created using AI-assisted development.
+
 ## Installing H2MacMods
 :::info
 Once you install a mod, Hell2Pomegranate will automatically be installed, alongside its dependencies.
@@ -23,6 +25,10 @@ Open Terminal, and run this command:
 ```sh
 curl -fsSL https://github.com/The-Black-Lodge/h2macmods/releases/latest/download/install-h2macmods | /usr/bin/perl
 ```
+
+You can open Terminal from the search icon in the top right of your Mac.
+![top right search bar](searchbar.png)
+![search box](searchbox.png)
 
 Explanation: The `curl` command downloads the `install-h2macmods` script, and executes it with your Mac's native Perl installation. If you want to read the code before executing it, you can [check the installation script](https://github.com/The-Black-Lodge/h2macmods/blob/main/install-h2macmods).
 
