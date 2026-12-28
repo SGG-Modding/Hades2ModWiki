@@ -5,7 +5,7 @@ sidebar_position: 2
 # Native Mac Modding
 
 :::info[Steam Only]
-Epic Store support is not yet implemented. You must have the Steam version of Hades II installed. If you plan on installing Zagreus Journey, you must also have the Steam version of Hades installed.
+Epic Store support is not yet implemented. You must have the Steam version of Hades II installed. If you plan on installing Zagreus Journey, you must also have the Steam version of Hades installed. The Epic Store version *might* work, but it hasn't been verified. See the [Zagreus Journey FAQ](https://github.com/NikkelM/Hades-II-HadesBiomes/wiki#i-own-hades-and-hades-ii-on-different-stores-steamepicmicrosoft-can-i-still-play-this-mod) for more details.
 
 Additionally, ensure your installation is unmodified (verify integrity in Steam).
 :::
@@ -51,7 +51,7 @@ That's it! You're ready to mod!
 4. Click `Start modded`.
 
 ## Developer Mode
-In H2MacMods, you have the option to enable Developer Mode on any profile. This will enable new features in both Hell2Pomegranate and H2MacMods:
+In H2MacMods, you have the option to enable Developer Mode on any profile. You can enable it while creating a new profile, or using the `Toggle dev mode...` button under `Profile options`. This will enable new features in both Hell2Pomegranate and H2MacMods:
 
 ### Hell2Pomegranate
 - Enables several config values in `Hell2Pomegranate-General.cfg`: `IncludePaths` and `ExcludePaths`.
