@@ -2,14 +2,12 @@
 sidebar_position: 3
 ---
 
-# Mac Installation
-
-Before continuing, please note that Hell2Modding (our mod loader) - and thereby all Thunderstore mods created by the community - are not natively supported on Mac.
+# CrossOver Mac Modding
 
 The below guide was shared by community members and may not work for everyone.
 If you have any additional questions, you may find help on the [Hades II Modding Discord](https://discord.gg/KuMbyrN).
 
-The only current known way to use Thunderstore mods using Hell2Modding on Mac is through CrossOver, a paid software that allows running Windows applications on macOS.
+One option to use Thunderstore mods using Hell2Modding on Mac is through CrossOver, a paid software that allows running Windows applications on macOS.
 
 :::danger[CrossOver]
 CrossOver is paid third-party software. The existence of this guide does *not* mean that you will be able to use mods on Mac. **Use the latest version of CrossOver, or at least version 23.7+**, which includes DXVK and MSync support for improved performance and compatibility. CrossOver has a trial available, which you should make use of before purchasing to ensure it works for you.
